@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Family Shopping</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shopping">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="__BASE__icon-180.png">
+<link rel="icon" href="__BASE__icon-180.png">
+<link rel="manifest" href="__BASE__manifest.json">
+<style>
+:root{--bg:#f4f6f1;--card:#fff;--ink:#1d2a22;--soft:#5d6b62;--line:#dfe5dc;--go:#1f7a4d;--goink:#fff;--urgent:#c2371f;--check:#00748a}
+@media(prefers-color-scheme:dark){:root{--bg:#121814;--card:#1d2620;--ink:#ecf2ed;--soft:#9fafa5;--line:#2f3b33;--go:#4cc088;--goink:#08160f;--urgent:#ff8068;--check:#5ccbe0}.seg button[data-p="1"][aria-pressed=true]{color:#200a05}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 ui-rounded,-apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom))}
+main,header{max-width:620px;margin:0 auto}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--check);outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px}
+h1{font-size:28px;margin:0;letter-spacing:-.02em}
+#count{color:var(--soft);font-size:15px}
+.who{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;width:22px;height:22px;font-size:12px;flex:none}
+#me{display:flex;align-items:center;gap:8px;min-height:44px}
+#me .who{width:34px;height:34px;font-size:16px}
+#add{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:8px}
+input{width:100%;min-width:0;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}
+input::placeholder{color:var(--soft)}
+input.q{width:76px;flex:none}
+.go{background:var(--go);color:var(--goink);font-weight:700;border-radius:12px;height:48px;padding:0 18px;flex:none}
+.seg{display:flex;gap:6px;margin-top:8px}
+.seg button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.seg button[data-p="1"][aria-pressed=true]{background:var(--urgent);border-color:var(--urgent)}
+#sug{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+#sug::-webkit-scrollbar{display:none}
+#sug button{flex:none;height:40px;padding:0 14px;border-radius:20px;border:1px dashed var(--soft);color:var(--soft);font-size:15px}
+h2{font-size:15px;margin:18px 4px 6px;color:var(--soft);display:flex;justify-content:space-between;align-items:center}
+h2.p1{color:var(--urgent)}
+h2 button{color:var(--go);font-weight:700;min-height:44px;padding:0 4px}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+li{display:flex;align-items:center;min-height:64px}
+li+li{border-top:1px solid var(--line)}
+.tick{width:54px;height:64px;flex:none;display:grid;place-items:center}
+.tick i{width:26px;height:26px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;font-style:normal;color:transparent;font-size:16px;font-weight:800}
+.p1 .tick i{border-color:var(--urgent)}
+.done .tick i{background:var(--go);border-color:var(--go);color:var(--goink)}
+.body{flex:1;min-width:0;text-align:left;padding:9px 0;overflow-wrap:anywhere}
+.body b{font-weight:600}
+.body em{font-style:normal;color:var(--soft);margin-left:6px}
+.done .body b{text-decoration:line-through;color:var(--soft)}
+.by{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:14px;margin-top:3px}
+.s60{flex:none;color:var(--check);font-weight:700;font-size:14px;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 14px}
+.empty{text-align:center;color:var(--soft);padding:44px 20px}
+#msg{position:fixed;left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:520px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 16px;display:none;justify-content:space-between;gap:12px;align-items:center}
+#msg button{font-weight:700;min-height:32px;text-decoration:underline}
+#off{display:none;color:var(--urgent);font-size:15px;margin:0 4px 10px}
+dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 32px));padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 14px;font-size:22px}
+dialog label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
+dialog .row{margin-top:18px;justify-content:space-between}
+.quiet{min-height:48px;padding:0 6px;color:var(--soft)}
+.rm{color:var(--urgent);font-weight:700}
+.pick{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;border-top:1px solid var(--line);font-size:19px;font-weight:600}
+.pick .who{width:40px;height:40px;font-size:18px}
+[hidden]{display:none!important}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.scroll{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.scroll.in{margin:10px -14px 0;padding:0 14px 8px}
+.chip{flex:none;height:42px;padding:0 15px;border-radius:21px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+#sug .chip,.chip.dash{border:1px dashed var(--soft);background:none;color:var(--soft);font-size:15px;height:42px}
+.wide{width:100%;min-height:46px;margin-top:8px;border-radius:12px;border:1px solid var(--line);font-weight:700;color:var(--check)}
+.wide.rm{margin-top:22px;color:var(--urgent)}
+.acts{flex:none;width:96px;padding:4px 10px 4px 4px;display:flex;flex-direction:column;align-items:stretch}
+.acts .s60{justify-content:center;padding:0;min-height:42px}
+.acts button{min-height:40px;border-radius:10px;font-size:14px;font-weight:700}
+.ord{background:var(--go);color:var(--goink)}
+.back{border:1px solid var(--line)!important;color:var(--ink);margin-top:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.box h3{margin:0 0 2px;font-size:20px;overflow-wrap:anywhere}
+.soft{color:var(--soft);font-size:14px}
+.line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lt{flex:1;min-width:0;overflow-wrap:anywhere}
+.lt b{font-size:14px;color:var(--soft);font-weight:600}
+.line .who{width:30px;height:30px;font-size:14px}
+.end{margin-top:14px;justify-content:space-between}
+#past{margin-top:12px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+#nav button{flex:1;max-width:200px;height:60px;color:var(--soft);font-size:16px;border-top:3px solid transparent}
+#nav button[aria-current]{color:var(--ink);font-weight:700;border-top-color:var(--go)}
+#msg{bottom:calc(76px + env(safe-area-inset-bottom));z-index:3}
+#ep{margin:0;color:var(--soft)}
+#vw{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
+#vw video{width:100%;height:100%;object-fit:cover;display:block}
+#vw i{position:absolute;left:10%;right:10%;top:50%;height:2px;background:#ff5a45}
+#pv{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;padding:0;background:#111;color:#fff}
+#pv[open]{display:flex;flex-direction:column}
+#pv .bar{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+#pv .rm{color:#ff8a75}
+#pw{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+#pw img{width:100%;display:block;margin-bottom:6px}
+#pw.big img{width:250%;max-width:none}
+select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;padding:0 12px}
+.tag{display:inline-block;margin-left:8px;font-size:13px;font-weight:700;color:var(--soft)}
+.p1 .tag{color:var(--urgent)}
+h2 .fold{color:var(--ink);text-align:left}
+h2 .fold::after{content:'';display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-left:9px;vertical-align:2px}
+h2 .fold[aria-expanded=true]::after{transform:rotate(45deg);vertical-align:4px}
+input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--go);margin:0}
+#rc{max-height:calc(100dvh - 40px);overflow:auto}
+#rs{align-items:center;justify-content:space-between!important;margin-top:0!important}
+.stp{width:52px;height:46px;border:1px solid var(--line);border-radius:12px;font-size:24px}
+.ri{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ri input.q{width:104px;padding:0 9px}
+.ri input:not([type=checkbox]):not(.q){padding:0 10px}
+#rc .row:last-child{position:sticky;bottom:-20px;background:var(--card);padding:10px 0;margin-bottom:-10px}
+#radd:disabled{opacity:.45}
+.num{display:inline-block;min-width:22px;height:22px;line-height:22px;padding:0 6px;margin-left:8px;border-radius:11px;background:var(--go);color:var(--goink);font-size:13px;font-weight:700;text-align:center;vertical-align:1px}
+#pi{-webkit-text-security:disc;font-size:28px;letter-spacing:.35em;text-align:center;height:60px}
+#pe,#fe{color:var(--urgent);min-height:22px;margin:8px 0 0;font-size:15px}
+#pinD p.soft,#faceD p.soft{margin:0 0 12px}
+</style>
+</head>
+<body>
+<header><div><h1 id="title">Shopping</h1><div id="count"></div></div><button id="me" aria-label="Change who is using this phone"></button></header>
+<main>
+<div id="off"></div>
+<section id="vshop">
+<div class="scroll" id="tabs"></div>
+<div class="scroll" id="subs"></div>
+<form id="add" autocomplete="off">
+<div class="row"><input id="name" placeholder="Add an item" aria-label="Item" maxlength="80" enterkeyhint="done"><input id="qty" class="q" placeholder="Qty" aria-label="Quantity" maxlength="20" enterkeyhint="done"><button class="go">Add</button></div>
+<div class="seg" id="seg"></div>
+<div class="row"><button type="button" class="wide" id="scan">Scan a barcode</button><button type="button" class="wide" id="recipe">Scan a recipe</button></div>
+</form>
+<div id="sug" class="scroll"></div>
+<div id="list"></div>
+</section>
+<section id="vmeal" hidden>
+<form id="mealF" class="box" autocomplete="off"><div class="row"><input id="place" placeholder="Takeaway or restaurant" aria-label="Takeaway or restaurant" maxlength="60" enterkeyhint="done"><button class="go">Start order</button></div></form>
+<div id="places" class="scroll"></div>
+<div id="open"></div>
+<h2>Food journal</h2>
+<input id="find" type="search" placeholder="Search past orders" aria-label="Search past orders" autocomplete="off">
+<div id="past"></div>
+</section>
+<section id="vmenu" hidden>
+<form id="menuF" class="box" autocomplete="off"><div class="row"><input id="menuN" placeholder="Restaurant name" aria-label="Restaurant name" maxlength="60" enterkeyhint="done"><button class="go">Add menu</button></div></form>
+<div id="menus"></div>
+</section>
+</main>
+<nav id="nav"><button data-v="shop">Shopping</button><button data-v="meal">Takeaways</button><button data-v="menu">Menus</button></nav>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="rfile" accept="image/*" multiple hidden>
+<dialog id="rc"><h3 id="rt">Recipe</h3><div class="row" id="rs"><button type="button" class="stp" id="rmin" aria-label="Fewer">−</button><b id="rn"></b><button type="button" class="stp" id="rplus" aria-label="More">+</button></div>
+<div id="rl"></div><button type="button" class="wide" id="rmore">Add another ingredient</button>
+<div class="row"><button type="button" class="quiet" id="rx">Cancel</button><button type="button" class="go" id="radd">Add</button></div></dialog>
+<div id="msg" role="status"><span></span><button hidden></button></div>
+<dialog id="pinD"><form><h3 id="pt"></h3><p class="soft" id="pn"></p><input id="pi" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="PIN"><p id="pe" role="alert"></p><button type="button" class="wide" id="pf">Use Face ID</button><div class="row"><button type="button" class="quiet" id="px">Cancel</button><button class="go">Continue</button></div></form></dialog>
+<dialog id="faceD"><h3 id="fh"></h3><p class="soft">Next time you choose your name on this phone, you can look at it instead of typing your PIN.</p><p id="fe" role="alert"></p><div class="row"><button type="button" class="quiet" id="fx">Not now</button><button type="button" class="go" id="fy">Turn on Face ID</button></div></dialog>
+<dialog id="whoD"><h3>Who's using this phone?</h3><div></div></dialog>
+<dialog id="ed"><form method="dialog"><h3 id="eh">Change item</h3><p id="ep"></p>
+<label for="en">Item</label><input id="en" maxlength="80"><label for="eq">Quantity</label><input id="eq" maxlength="40">
+<label for="ea">Aisle</label><select id="ea"></select>
+<label>Priority</label><div class="seg" id="eseg"></div>
+<div class="row"><button type="button" class="quiet rm" id="erm">Remove</button><span class="row" style="margin:0"><button type="button" class="quiet" id="ecan">Cancel</button><button class="go">Save</button></span></div></form></dialog>
+<dialog id="nl"><form method="dialog"><h3>New list</h3><label for="nn">What is it for?</label><input id="nn" maxlength="60" placeholder="For example, Saturday braai">
+<div class="row"><button type="button" class="quiet" id="ncan">Cancel</button><button class="go">Make list</button></div></form></dialog>
+<dialog id="cam"><h3>Point at the barcode</h3><div id="vw"><video playsinline muted autoplay></video><i></i></div><div class="row"><span></span><button class="quiet" id="ccan">Cancel</button></div></dialog>
+<dialog id="pv"><div class="bar"><button class="quiet rm" id="prm">Remove photo</button><span>Tap to zoom</span><button class="go" id="pcl">Close</button></div><div id="pw"><img alt="Menu photo"></div></dialog>
+<script>
+(function(){
+var BASE='__BASE__',PEOPLE=__PEOPLE__,SHOP=__SHOP__,PR={1:'Urgent',2:'Normal',3:'Whenever'},NAMES=PEOPLE.map(function(p){return p.name});
+function $(i){return document.getElementById(i)}
+function get(k,d){try{var v=localStorage.getItem('shop.'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function put(k,v){try{localStorage.setItem('shop.'+k,JSON.stringify(v))}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function clean(s){return s.trim().replace(/\s+/g,' ')}
+
+/* Aisles, in the order you walk the shop. A product is matched on the last thing its name says
+   ("jalapeno chutney" is a chutney); the longest match wins a tie. The family's own choices come first. */
+var AISLES=[
+['veg','Fruit and vegetables','fruit,vegetable,veg,veggies,groente,vrugte,apple,appel,banana,piesang,orange,lemoen,naartjie,lemon,suurlemoen,lime,grape,druiwe,pear,peach,perske,nectarine,plum,apricot,mango,mangoes,pineapple,pynappel,watermelon,waatlemoen,melon,spanspek,strawberry,strawberries,aarbeie,blueberry,blueberries,raspberry,raspberries,berries,cherries,kiwi,avo,avocado,avokado,papaya,pawpaw,granadilla,litchi,fig,pomegranate,tomato,tomatoes,tamatie,potato,potatoes,aartappel,sweet potato,sweet potatoes,patat,onion,ui,uie,spring onion,garlic,knoffel,ginger,gemmer,carrot,wortel,lettuce,slaai,salad,spinach,spinasie,rocket,cabbage,kool,broccoli,cauliflower,blomkool,cucumber,komkommer,pepper red,red pepper,green pepper,yellow pepper,chilli,chillies,jalapeno,mushroom,sampioene,courgette,baby marrow,marrow,butternut,pumpkin,pampoen,gem squash,squash,brinjal,eggplant,aubergine,beetroot,beet,celery,leek,radish,green beans,peas fresh,asparagus,corn on the cob,mealie,mielie,mielies,basil,parsley,pietersielie,coriander,koljander,roman,shallot,brandrissie,suikermielies,dhania,mint,fresh thyme,fresh rosemary,dill,coleslaw,stir fry,microgreens,sprouts'],
+['bakery','Bakery','bread,brood,roll,rolls,rolletjies,portuguese roll,bun,buns,wrap,tortilla,pita,naan,roti,baguette,ciabatta,sourdough,bagel,croissant,muffin,scone,cake,koek,cupcake,doughnut,donut,koeksister,pie,pastei,tart,melktert,garlic bread,swiss roll,english muffin,roosterkoek,vetkoek,brownie,panini'],
+['meat','Meat, chicken and fish','meat,vleis,beef,bees,steak,sirloin,rump,fillet,ribeye,rib eye,t-bone,mince,maalvleis,lamb,lam,chop,tjops,tjop,pork,vark,rib,ribbetjie,chicken,hoender,drumstick,wing,wings,thigh,breast,breasts,kebab,sosatie,boerewors,wors,sausage,braaiwors,burger,patty,patties,burger patties,bacon,spek,oxtail,goulash,stew,stewing beef,venison,ostrich,turkey,duck,liver,kidneys,gammon,roast,fish,vis,hake,salmon,snoek,trout,prawn,prawns,calamari,mussels,seafood,kingklip,schnitzel,cordon bleu,lekkerbekkie'],
+['deli','Cold meats and deli','ham,polony,salami,vienna,viennas,russian,russians,pastrami,cold meat,cold meats,deli,pepperoni,prosciutto,chorizo,parma ham,frankfurter,hummus,olives,olive,tzatziki,dip,quiche,smoked salmon,liver spread,pate,sandwich ham,chicken roll,guacamole'],
+['cheese','Cheese','cheese,kaas,cheddar,gouda,mozzarella,feta,parmesan,pecorino,brie,camembert,halloumi,haloumi,cream cheese,cottage cheese,maaskaas,ricotta,mascarpone,blue cheese,emmental,cheese slices,grated cheese,cheese wedges,cheese spread,boerenkaas'],
+['dairy','Milk, eggs and butter','milk,melk,full cream milk,low fat milk,long life milk,almond milk,oat milk,soy milk,chocolate milk,egg,eier,eiers,butter,botter,margarine,marge,yoghurt,yogurt,jogurt,cream,room,sour cream,suurroom,fresh cream,whipping cream,buttermilk,karringmelk,amasi,maas,custard fresh,creme fraiche,rama,stork,lactose free milk'],
+['frozen','Frozen','frozen,ice cream,roomys,ice lolly,ice lollies,lollies,ice,ys,oven chips,fish fingers,puff pastry,phyllo pastry,sausage rolls,samoosa,samoosas,frozen veg,frozen peas,frozen berries,pizza,potato wedges,hash browns,sorbet,magnum'],
+['cereal','Breakfast','cereal,weet-bix,weetbix,corn flakes,cornflakes,oats,hawermout,porridge,pap instant,muesli,granola,pronutro,rice krispies,coco pops,all bran,bran,breakfast bars,jungle oats,morvite,maltabella'],
+['pantry','Rice, pasta and tins','rice,rys,pasta,spaghetti,macaroni,penne,noodles,noedels,lasagne,lasagna,fusilli,tagliatelle,couscous,quinoa,maize meal,mealie meal,mieliemeel,pap,samp,lentils,lentil,chickpea,beans,bean,baked beans,kidney beans,butter beans,boontjies,tin,tinned,canned,tuna,sardines,pilchards,lucky star,chopped tomatoes,tomato paste,tomato puree,sweetcorn,sweet corn,coconut milk,coconut cream,soup,sop,stock,stock cubes,aftreksel,hoenderaftreksel,beesaftreksel,groenteaftreksel,tamatiepasta,breadcrumbs,broodkrummels,two minute noodles,2 minute noodles,corned beef,soya mince,toppers,barley,polenta,peas'],
+['sauce','Sauces, spices and spreads','sauce,sous,tomato sauce,tamatiesous,ketchup,mayo,mayonnaise,mustard,mosterd,chutney,blatjang,vinegar,asyn,oil,olie,olive oil,sunflower oil,canola oil,coconut oil,salad dressing,dressing,marinade,relish,atchar,achar,pickles,gherkins,gherkin,pickle,spice,spices,speserye,braai spice,braaisout,chicken spice,salt,sout,black pepper,pepper,peppercorns,paprika,curry powder,curry paste,kerriepoeier,kerrie,borrie,komyn,neutmuskaat,nutmeg,naeltjies,cloves whole,allspice,cardamom,kardemom,fennel seeds,mustard seeds,garam masala,five spice,vanilla pods,tamarind,fish sauce,vissous,oyster sauce,hoisin sauce,sriracha,passata,apricot jam,appelkooskonfyt,dried oregano,dried thyme,dried mixed herbs,dried rosemary,bay leaf,lourierblare,thyme,rosemary,turmeric,cumin,cinnamon,kaneel,cayenne,oregano,mixed herbs,herbs,bay leaves,masala,aromat,peri peri,peri-peri,tabasco,soy sauce,worcester sauce,gravy,royco,jam,konfyt,marmalade,honey,heuning,syrup,stroop,peanut butter,grondboontjiebotter,marmite,bovril,nutella,spread,pesto,pasta sauce,ghee,cooking spray,spray and cook,lemon juice,garlic flakes,chilli flakes,jelly mint,capers'],
+['baking','Baking','flour,meel,bread flour,cake flour,sugar,suiker,brown sugar,castor sugar,caster sugar,icing sugar,baking powder,bicarb,bicarbonate of soda,baking soda,koeksoda,bakpoeier,koekmeel,broodmeel,self raising flour,mielieblom,strooisuiker,versiersuiker,bruinsuiker,vanielje,vanieljegeursel,kondensmelk,gouestroop,golden syrup,yeast,gis,vanilla,vanilla essence,cocoa,cocoa powder,cornflour,maizena,custard,custard powder,jelly,jellie,condensed milk,evaporated milk,milk powder,sprinkles,food colouring,cake mix,baking chocolate,desiccated coconut,coconut,gelatine,xylitol,sweetener,caramel treat,cream of tartar,psyllium,cupcake cups,marzipan'],
+['snack','Snacks and sweets','chips,skyfies,crisps,salt and vinegar,cheese and onion,sour cream and onion,simba,lays,doritos,nik naks,niknaks,popcorn,pretzels,chocolate,sjokolade,chocolates,sweets,lekkers,jelly tots,wine gums,marshmallow,malvalekkers,gum,chewing gum,biscuit,beskuitjies,cookie,rusk,beskuit,ouma rusks,crackers,cracker,provita,salticrax,rice cakes,nuts,neute,peanuts,almonds,cashews,pecan nuts,walnuts,raisins,rosyne,dates,dried fruit,dried apricots,dried cranberries,dried mango,sultanas,currants,korente,sesame seeds,pine nuts,pecans,okkerneute,biltong,droewors,dry wors,energy bar,protein bar,oreo,oreos,tennis biscuits,marie biscuits,romany creams,mints,popping corn,trail mix,licorice,liquorice,easter eggs,advent calendar,christmas crackers'],
+['drink','Drinks, tea and coffee','water,soda water,sparkling water,tonic water,tonic,soda,lemonade,ginger ale,ginger beer,cooldrink,cool drink,cold drink,koeldrank,coke,coca-cola,coca cola,fanta,sprite,pepsi,stoney,creme soda,cream soda,schweppes,appletiser,grapetiser,ice tea,iced tea,juice,sap,orange juice,apple juice,fruit juice,cordial,squash orange,oros,energade,powerade,energy drink,red bull,monster,tea,tee,rooibos,rooibos tea,green tea,coffee,koffie,nescafe,ricoffy,frisco,coffee pods,coffee beans,cappuccino,cappuccino sachets,milo,hot chocolate,horlicks,creamer,cremora,kombucha,smoothie,mixer'],
+['liquor','Beer and wine','beer,bier,wine,wyn,red wine,white wine,rose wine,champagne,prosecco,mcc,bubbly,gin,brandy,brandewyn,whisky,whiskey,vodka,rum,tequila,cider,savanna,hunters dry,castle lite,castle,windhoek,heineken,corona,amarula,liqueur,sherry,port,jagermeister'],
+['baby','Baby','nappies,nappy,doeke,huggies,pampers,wet wipes,baby wipes,baby food,purity,formula,nan formula,bum cream,baby powder,dummy,baby shampoo'],
+['body','Toiletries and health','toiletries,shampoo,sjampoe,conditioner,soap,seep,hand soap,handwash,hand wash,body wash,shower gel,bubble bath,toothpaste,tandepasta,toothbrush,toothbrushes,mouthwash,floss,deodorant,roll on,roll-on,razor,razors,razor blades,shaving foam,shaving cream,aftershave,lotion,body lotion,face cream,hand cream,aqueous cream,vaseline,lip balm,lip ice,sunscreen,sun cream,sunblock,sonroom,tampons,pads,sanitary pads,panty liners,cotton wool,earbuds,ear buds,tissues,make up,makeup,mascara,nail polish,hair gel,hairspray,hair dye,panado,painkillers,tablets,pills,vitamins,vitamin c,plasters,cough mixture,cough syrup,savlon,dettol,antiseptic,rennie,gaviscon,eno,rehidrat,mosquito repellent,tabard,peaceful sleep,hand sanitiser,sanitiser,contact lens solution,aloe gel,after sun'],
+['clean','Cleaning and household','toilet paper,toiletpapier,loo paper,toilet roll,toilet rolls,paper towel,roller towel,kitchen towel,kitchen roll,serviettes,napkins,foil,tinfoil,tin foil,cling wrap,clingfilm,glad wrap,baking paper,wax paper,ziploc,ziploc bags,zip lock bags,freezer bags,lunch bags,sandwich bags,refuse bags,black bags,bin bags,dustbin bags,vullissakke,washing powder,waspoeier,laundry detergent,detergent,omo,ariel,skip,sunlight,sunlight liquid,dishwashing liquid,dish soap,opwasmiddel,dishwasher tablets,dishwasher salt,rinse aid,finish,fabric softener,sta-soft,stasoft,stain remover,vanish,bleach,jik,domestos,handy andy,harpic,toilet cleaner,toilet blocks,cleaner,oven cleaner,window cleaner,mr min,cobra,floor polish,sponge,sponges,scourer,steel wool,dishcloth,cloths,mop,broom,bucket,gloves,air freshener,doom,insect spray,ant poison,mosquito coils,batteries,battery,light bulb,light bulbs,globe,globes,candle,candles,matches,vuurhoutjies,lighter,pegs,vacuum bags'],
+['pet','Pets','dog food,cat food,hondekos,katkos,pet food,dog,cat,dog treats,dog bones,cat litter,bird seed,fish food,puppy food,puppy,kitten food,husks,bobtail,royal canin,whiskas,hills,flea treatment,tick and flea,poop bags'],
+['braai','Braai, party and home','charcoal,houtskool,briquettes,firelighters,fire lighters,blitz,wood,braai wood,hout,braaihout,firewood,braai grid,tongs,paper plates,plates,paper cups,cups,plastic cups,straws,toothpicks,skewers,sosatie sticks,balloons,birthday candles,party packs,streamers,wrapping paper,gift bag,gift,present,birthday card,card,christmas card,sticky tape,sellotape,tape,glue,pens,pencils,paper,printer paper,stationery,flowers,blomme,ice bucket,cooler bag,umbrella,pool chlorine,chlorine,potting soil,seeds,magazine,newspaper'],
+['other','Other','']];
+var KW=[];AISLES.forEach(function(a){a[2].split(',').forEach(function(w){if(w)KW.push([a[0],w,new RegExp("(?:^|[^a-z0-9])"+w.replace(/[-]/g,'[- ]?')+"(?:s|es|'s)?(?=$|[^a-z0-9])",'g')])})});
+var aCache={};
+function guess(n){var s=n.toLowerCase();if(s.normalize)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(aCache[s])return aCache[s];
+ if(/(^|\W)(frozen|bevrore)(\W|$)/.test(s))return aCache[s]='frozen';if(/(^|\W)(tinned|canned|(tin|tins|can|cans|blik|blikke) (of )?(tomato|tomatoes|peas|corn|sweetcorn|beans|fruit|peaches|pineapple|tuna|fish|soup|mushrooms))(\W|$)/.test(s))return aCache[s]='pantry';
+ var parts=[s.replace(/\(.*?\)/g,' ').split(/\s(?:with|for|in|met|vir)\s|,/)[0],s],best=null;
+ parts.some(function(t){KW.forEach(function(k){var r=k[2],x,e;r.lastIndex=0;while((x=r.exec(t))){e=x.index+x[0].length;if(!best||e>best.e||(e===best.e&&k[1].length>best.l))best={e:e,l:k[1].length,a:k[0]}}});return best});
+ return aCache[s]=best?best.a:'other'}
+function known(a){return AISLES.some(function(x){return x[0]===a})}
+function aisleOf(n){var a=(srv.aisles||{})[n.toLowerCase()];pend.forEach(function(o){if(o.op==='aisle'&&o.name.toLowerCase()===n.toLowerCase())a=o.aisle});return a&&known(a)?a:guess(n)}
+window.shopAisle=aisleOf;
+var fold={},aisleTouched=false;
+var me=get('me',null),srv=get('srv',{}),pend=get('pend',[]),view=get('view','shop'),tab=get('tab','home'),sub={},prio=2,eprio=2,editing=null,busy=false,again=false,last='',offline=false,mt,draft={},upTo=null,shown=null;
+if(NAMES.indexOf(me)<0)me=null;if(tab!=='home'&&NAMES.indexOf(tab)<0)tab='home';
+['items','lists','meals','menus'].forEach(function(k){srv[k]=srv[k]||{}});srv.hist=srv.hist||[];
+function badge(n){var p=PEOPLE.filter(function(x){return x.name===n})[0]||{color:'#66706a'},b=el('span','who',(n||'?').charAt(0));b.style.background=p.color;b.setAttribute('aria-hidden','true');return b}
+function whoLine(n,x){var s=el('div','by');s.appendChild(badge(n));s.appendChild(el('span','',x));return s}
+/* What the phone shows: the last list from the server plus changes still waiting to be sent. */
+function now(){var S=JSON.parse(JSON.stringify({items:srv.items,lists:srv.lists,meals:srv.meals,menus:srv.menus})),m=S.items;pend.forEach(function(o){
+ var t=o.on?{by:o.by,at:o.at}:null,M=S.meals[o.id];
+ switch(o.op){
+ case 'add':if(!m[o.id])m[o.id]={name:o.name,qty:o.qty,prio:o.prio,by:o.as||o.by,at:o.at,list:o.list,code:o.code,note:o.note,ordered:null,bought:null};break;
+ case 'clear':o.ids.forEach(function(i){delete m[i]});break;
+ case 'edit':if(m[o.id]){m[o.id].name=o.name;m[o.id].qty=o.qty;m[o.id].prio=o.prio}break;
+ case 'tick':if(m[o.id])m[o.id].bought=t;break;
+ case 'order':if(m[o.id])m[o.id].ordered=t;break;
+ case 'del':delete m[o.id];break;
+ case 'newlist':S.lists[o.id]=S.lists[o.id]||{name:o.name,owner:o.owner,at:o.at};break;
+ case 'dellist':delete S.lists[o.id];Object.keys(m).forEach(function(i){if(m[i].list===o.id)delete m[i]});break;
+ case 'meal':S.meals[o.id]=M||{place:o.name,by:o.by,at:o.at,ordered:null,lines:{}};break;
+ case 'line':if(M)M.lines[o.lid]={who:o.who,text:o.text};break;
+ case 'delline':if(M)delete M.lines[o.lid];break;
+ case 'mealordered':if(M)M.ordered=t;break;
+ case 'delmeal':delete S.meals[o.id];break;
+ case 'menu':S.menus[o.id]=S.menus[o.id]||{name:o.name,by:o.by,at:o.at,photos:[]};break;
+ case 'delmenu':delete S.menus[o.id];break;
+ case 'delphoto':if(S.menus[o.id])S.menus[o.id].photos=S.menus[o.id].photos.filter(function(p){return p!==o.pid})}});return S}
+function send(){[].forEach.call(arguments,function(o){o.oid=uid();o.by=o.by||me;o.at=Math.floor(Date.now()/1000);pend.push(o)});put('pend',pend);render();sync()}
+function ready(){return pend.filter(function(o){if(!o.t&&tok&&o.by===me)o.t=tok;return o.t||!hasPin(o.by)}).slice(0,200)}
+function sync(){if(busy){again=true;return}busy=true;var batch=ready(),x=new XMLHttpRequest();
+ x.open(batch.length?'POST':'GET',BASE+(batch.length?'api/ops':'api/list?v='+(srv.v||0)));x.timeout=12000;
+ if(batch.length)x.setRequestHeader('Content-Type','application/json');
+ x.onloadend=function(){busy=false;var ok=false,r,no=[];
+  if(x.status===200){try{r=JSON.parse(x.responseText);no=r.denied||[];if(r.same)srv.pins=r.pins;else srv=r;put('srv',srv);ok=true}catch(e){}}
+  if(batch.length&&(ok||x.status===400)){var ids=batch.map(function(o){return o.oid});pend=pend.filter(function(o){if(ids.indexOf(o.oid)<0)return true;if(no.indexOf(o.oid)<0||o.by!==me)return false;if(o.t===tok){tok=null;put('tok',null)}delete o.t;return true});put('pend',pend)}
+  offline=!ok;render();if(ok)checkMe();if((again||ready().length)&&ok){again=false;sync()}};
+ x.send(batch.length?JSON.stringify({ops:batch}):null)}
+function hm(d){return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function when(t){var d=new Date(t*1000),n=new Date();if(d.toDateString()===n.toDateString())return hm(d);
+ return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+(d.getFullYear()!==n.getFullYear()?' '+d.getFullYear():'')+', '+hm(d)}
+function listOf(S){if(tab==='home')return 'home';var l=sub[tab];return l&&S.lists[l]?l:'p:'+tab}
+/* Stages: requested (on the list) -> in the basket (bought) -> purchased (ordered). */
+function putBack(id,it){var o=[];if(it.bought)o.push({op:'tick',id:id,on:false});if(it.ordered)o.push({op:'order',id:id,on:false});send.apply(null,o);say(it.name+' is back on the list.')}
+function toBasket(id,it){send({op:'tick',id:id,on:true});say(it.name+' is in the basket.','Undo',function(){send({op:'tick',id:id,on:false})})}
+function row(id,it){var got=it.bought||it.ordered,li=el('li',(got?'done ':'')+'p'+it.prio),t=btn('tick',null,function(){got?putBack(id,it):toBasket(id,it)});t.appendChild(el('i','','✓'));
+ t.setAttribute('aria-label',(got?'Put back on the list: ':'Put in the basket: ')+it.name);
+ var b=btn('body',null,function(){edit(id,it)}),l=el('div');l.appendChild(el('b','',it.name));if(it.qty)l.appendChild(el('em','',it.qty));if(it.prio!==2&&!got)l.appendChild(el('span','tag',PR[it.prio]));b.appendChild(l);
+ b.appendChild(whoLine(it.by,'Requested by '+it.by+(it.note?' '+it.note:'')+', '+when(it.at)));
+ if(it.bought&&!it.ordered)b.appendChild(whoLine(it.bought.by,'Put in the basket by '+it.bought.by+', '+when(it.bought.at)));
+ if(it.ordered)b.appendChild(whoLine(it.ordered.by,'Purchased by '+it.ordered.by+', '+when(it.ordered.at)));
+ li.appendChild(t);li.appendChild(b);var c=el('div','acts');
+ function act(cls,x,lab,f){var o=btn(cls,x,f);o.setAttribute('aria-label',lab+': '+it.name);c.appendChild(o)}
+ if(!got){if(SHOP){var a=el('a','s60',SHOP.name);a.href=SHOP.search.replace('{item}',encodeURIComponent(it.name));a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Find '+it.name+' on '+SHOP.name);c.appendChild(a)}
+  act('ord','To basket','Put in the basket',function(){toBasket(id,it)})}
+ else{if(!it.ordered)act('ord','Purchased','Mark as purchased',function(){send({op:'order',id:id,on:true});say(it.name+' is purchased.','Undo',function(){send({op:'order',id:id,on:false})})});
+  act('back','Put back','Put back on the list',function(){putBack(id,it)})}
+ li.appendChild(c);return li}
+function num(b,c){if(c){var s=el('span','num',c);s.setAttribute('aria-label',', '+c+' requested');b.appendChild(s)}}
+function chip(B,x,on,f){var b=btn('chip',x,f);if(on!=null)b.setAttribute('aria-pressed',on);B.appendChild(b);return b}
+function render(){var S=now(),sig=JSON.stringify([S,srv.aisles,fold,srv.hist.length,me,offline,pend.length,view,tab,sub,$('find').value,new Date().toDateString()]);
+ if(view==='shop')suggest(S);if(sig===last)return;last=sig;
+ var A=document.activeElement,k=A&&A.dataset&&A.dataset.k,ps=k&&A.selectionStart;
+ $('title').textContent={shop:'Shopping',meal:'Takeaways',menu:'Menus'}[view];
+ ['shop','meal','menu'].forEach(function(v){$('v'+v).hidden=v!==view});
+ [].forEach.call($('nav').children,function(b){if(b.dataset.v===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(view==='shop')shop(S);else if(view==='meal')meals(S);else menus(S);
+ if(k){var f=document.querySelector('[data-k="'+k+'"]');if(f&&f!==document.activeElement){f.focus();try{f.setSelectionRange(ps,ps)}catch(e){}}}
+ $('me').textContent='';if(me){$('me').appendChild(el('span','',me));$('me').appendChild(badge(me))}
+ $('off').style.display=offline?'block':'none';$('off').textContent=pend.length?'No connection. '+pend.length+(pend.length===1?' change is':' changes are')+' saved on this phone and will send when you have signal.':'No connection. Showing what this phone received last.'}
+function shop(S){var m=S.items,cur=listOf(S),n={};
+ Object.keys(m).forEach(function(i){var l=m[i].list||'home',o=S.lists[l]?S.lists[l].owner:l.replace(/^p:/,'');if(!m[i].bought&&!m[i].ordered){n[o]=(n[o]||0)+1;n['#'+l]=(n['#'+l]||0)+1}});
+ var T=$('tabs');T.textContent='';['home'].concat(NAMES).forEach(function(p){num(chip(T,p==='home'?'Home':p,p===tab,function(){tab=p;put('tab',p);render()}),n[p])});
+ var U=$('subs');U.textContent='';U.style.display=tab==='home'?'none':'flex';
+ if(tab!=='home'){var own=Object.keys(S.lists).filter(function(i){return S.lists[i].owner===tab}).sort(function(a,b){return S.lists[a].at-S.lists[b].at});
+  ['p:'+tab].concat(own).forEach(function(i){num(chip(U,S.lists[i]?S.lists[i].name:'General',i===cur,function(){sub[tab]=i;render()}),n['#'+i])});
+  chip(U,'+ New list',null,function(){$('nn').value='';$('nl').showModal()}).classList.add('dash')}
+ var k=Object.keys(m).filter(function(i){return (m[i].list||'home')===cur}),done=k.filter(function(i){return m[i].bought&&!m[i].ordered}),ord=k.filter(function(i){return m[i].ordered}),open=k.filter(function(i){return !m[i].bought&&!m[i].ordered}),L=$('list');L.textContent='';
+ var urg=open.filter(function(i){return m[i].prio===1}).length;$('count').textContent=(open.length?open.length+' requested'+(urg?', '+urg+' urgent':''):'Nothing requested')+(done.length?', '+done.length+' in the basket':'');
+ function group(title,key,ids,act,f){if(!ids.length)return;var h=el('h2'),shut=key&&!fold[key];if(key){var g=btn('fold',title+' ('+ids.length+')',function(){fold[key]=!fold[key];render()});g.setAttribute('aria-expanded',!shut);h.appendChild(g)}else h.textContent=title;if(act)h.appendChild(btn('',act,f));L.appendChild(h);if(shut)return;var u=el('ul');ids.forEach(function(i){u.appendChild(row(i,m[i]))});L.appendChild(u)}
+ AISLES.forEach(function(a){group(a[1],'',open.filter(function(i){return aisleOf(m[i].name)===a[0]}).sort(function(x,y){return m[x].prio-m[y].prio||m[x].name.localeCompare(m[y].name)}))});
+ if(k.length&&!open.length)L.appendChild(el('div','empty','Everything requested is in the basket or purchased.'));
+ if(!k.length)L.appendChild(el('div','empty','Nothing requested yet. Add something above and everyone will see it.'));
+ group('In the basket','got',done.sort(function(a,b){return m[b].bought.at-m[a].bought.at}),'All purchased',function(){send.apply(null,done.map(function(i){return {op:'order',id:i,on:true}}));say(done.length+(done.length===1?' item':' items')+' purchased.','Undo',function(){send.apply(null,done.map(function(i){return {op:'order',id:i,on:false}}))})});
+ group('Purchased','ord',ord.sort(function(a,b){return m[b].ordered.at-m[a].ordered.at}),'Clear',function(){send({op:'clear',ids:ord})});
+ if(S.lists[cur]&&S.lists[cur].owner===me)L.appendChild(btn('wide rm','Delete this list',function(){if(confirm('Delete "'+S.lists[cur].name+'" and everything on it?')){delete sub[tab];send({op:'dellist',id:cur})}}))}
+var lastSug='';
+function suggest(S){var m=S.items,cur=listOf(S),q=$('name').value.trim().toLowerCase(),on={};Object.keys(m).forEach(function(i){if(!m[i].ordered&&(m[i].list||'home')===cur)on[m[i].name.toLowerCase()]=1});
+ var s=srv.hist.filter(function(n){var l=n.toLowerCase();return !on[l]&&l!==q&&(!q||l.indexOf(q)>=0)}).slice(0,8),sg=JSON.stringify(s);if(sg===lastSug)return;lastSug=sg;
+ var B=$('sug');B.textContent='';B.style.display=s.length?'flex':'none';s.forEach(function(n){chip(B,'+ '+n,null,function(){add(n)}).classList.add('dash')})}
+function add(n,code){n=clean(n);if(!n)return;if(!me)return askWho();
+ var S=now(),m=S.items,cur=listOf(S),id=uid(),dup=Object.keys(m).filter(function(i){return !m[i].ordered&&(m[i].list||'home')===cur&&m[i].name.toLowerCase()===n.toLowerCase()})[0];
+ if(dup)say(m[dup].name+' is already on this list, '+(m[dup].bought?'and in the basket':'requested by '+m[dup].by)+'.');
+ else{send({op:'add',id:id,name:n,qty:clean($('qty').value),prio:prio,list:cur,code:code||''});if(code)say(n+' added.','Change',function(){var it=now().items[id];if(it)edit(id,it)})}
+ $('name').value='';$('qty').value='';prio=2;seg('seg',2);render()}
+function say(t,act,f){var M=$('msg'),b=M.querySelector('button');M.querySelector('span').textContent=t;b.hidden=!act;b.textContent=act||'';b.onclick=function(){M.style.display='none';f()};M.style.display='flex';clearTimeout(mt);mt=setTimeout(function(){M.style.display='none'},6000)}
+function seg(id,v){[].forEach.call($(id).children,function(b){b.setAttribute('aria-pressed',b.dataset.p==v)})}
+['seg','eseg'].forEach(function(id){[1,2,3].forEach(function(p){var b=btn('',PR[p],function(){if(id==='seg')prio=p;else eprio=p;seg(id,p)});b.dataset.p=p;$(id).appendChild(b)});seg(id,2)});
+/* Only the owner of a personal list, or on Home the person who requested it, may remove an item. */
+function remover(it){var l=it.list||'home',S=now();return l==='home'?it.by:S.lists[l]?S.lists[l].owner:l.replace(/^p:/,'')}
+function edit(id,it){editing={id:id,it:it};$('eh').textContent=id?'Change item':'New barcode';$('ep').textContent=id?(remover(it)===me?'':'Only '+remover(it)+' can remove this from the list.'):'I don\'t know this one yet. Name it once and the app will remember it.';$('erm').style.visibility=id&&remover(it)===me?'':'hidden';
+ $('en').value=it.name;$('eq').value=it.qty;eprio=it.prio;seg('eseg',eprio);aisleTouched=false;$('ea').value=it.name?aisleOf(it.name):'other';$('ed').showModal()}
+AISLES.forEach(function(a){var o=el('option','',a[1]);o.value=a[0];$('ea').appendChild(o)});$('ea').onchange=function(){aisleTouched=true};
+$('en').oninput=function(){if(!aisleTouched)$('ea').value=aisleOf(clean($('en').value))};
+$('ed').querySelector('form').onsubmit=function(){var n=clean($('en').value);if(!n)return;if(aisleTouched&&$('ea').value!==aisleOf(n))send({op:'aisle',id:uid(),name:n,aisle:$('ea').value});if(editing.id)send({op:'edit',id:editing.id,name:n,qty:clean($('eq').value),prio:eprio});else{$('qty').value=$('eq').value;prio=eprio;add(n,editing.it.code)}};
+$('ecan').onclick=function(){$('ed').close()};
+$('erm').onclick=function(){var e=editing,i=e.it;$('ed').close();send({op:'del',id:e.id});say(i.name+' removed.','Undo',function(){send({op:'add',id:uid(),as:i.by,name:i.name,qty:i.qty,prio:i.prio,list:i.list||'home',code:i.code||'',note:i.note||''})})};
+$('ncan').onclick=function(){$('nl').close()};
+$('nl').querySelector('form').onsubmit=function(){var n=clean($('nn').value),i=uid();if(n){sub[tab]=i;send({op:'newlist',id:i,name:n,owner:tab})}};
+
+/* Takeaways and journal */
+function menuFor(S,p){return Object.keys(S.menus).filter(function(i){return S.menus[i].photos.length&&S.menus[i].name.toLowerCase()===p.toLowerCase()})[0]}
+function past(S){return Object.keys(S.meals).filter(function(i){return S.meals[i].ordered}).sort(function(a,b){return S.meals[b].ordered.at-S.meals[a].ordered.at})}
+function start(n,lines){n=clean(n);if(!n)return;if(!me)return askWho();var i=uid(),o=[{op:'meal',id:i,name:n}];(lines||[]).forEach(function(l){o.push({op:'line',id:i,lid:uid(),who:l.who,text:l.text})});$('place').value='';send.apply(null,o);window.scrollTo(0,0)}
+function vals(o){return Object.keys(o).map(function(k){return o[k]})}
+function meals(S){var M=S.meals,P=past(S),open=Object.keys(M).filter(function(i){return !M[i].ordered}).sort(function(a,b){return M[b].at-M[a].at}),O=$('open'),C=$('places'),seen={};
+ $('count').textContent=open.length?open.length+(open.length===1?' order open':' orders open'):'No order open';C.textContent='';
+ vals(S.menus).map(function(x){return x.name}).concat(P.map(function(i){return M[i].place})).forEach(function(n){var l=n.toLowerCase();if(seen[l]||Object.keys(seen).length>9)return;seen[l]=1;chip(C,n,null,function(){start(n)}).classList.add('dash')});C.style.display=C.children.length?'flex':'none';
+ O.textContent='';open.forEach(function(id){var x=M[id],c=el('div','box'),h=el('h3','',x.place),d=draft[id]=draft[id]||{who:me||NAMES[0],text:''},mn=menuFor(S,x.place);c.appendChild(h);c.appendChild(el('div','soft','Started by '+x.by+', '+when(x.at)));
+  if(mn)c.appendChild(btn('wide','See the menu',function(){photo(mn,S.menus[mn].photos[0])}));
+  Object.keys(x.lines).forEach(function(l){var r=el('div','line');r.appendChild(badge(x.lines[l].who));var t=el('div','lt');t.appendChild(el('b','',x.lines[l].who));t.appendChild(el('div','',x.lines[l].text));r.appendChild(t);var z=btn('quiet','Remove',function(){send({op:'delline',id:id,lid:l})});r.appendChild(z);c.appendChild(r)});
+  if(!Object.keys(x.lines).length)c.appendChild(el('p','soft','Nobody has added their order yet.'));
+  var ws=el('div','scroll in');NAMES.concat('Guest').forEach(function(p){chip(ws,p,p===d.who,function(){d.who=p;last='';render()})});c.appendChild(ws);
+  var lastL;P.some(function(i){if(M[i].place.toLowerCase()!==x.place.toLowerCase())return false;var f=vals(M[i].lines).filter(function(l){return l.who===d.who})[0];if(f)lastL=f.text;return !!f});
+  var put1=function(t){t=clean(t);if(!t)return;d.text='';if(!me)return askWho();send({op:'line',id:id,lid:uid(),who:d.who,text:t})};
+  var f=el('form','row'),i=el('input');i.placeholder='What does '+(d.who===me?'':d.who+' ')+'want?';if(d.who===me)i.placeholder='What do you want?';i.maxLength=200;i.value=d.text;i.dataset.k=id;i.setAttribute('aria-label','Order for '+d.who);i.oninput=function(){d.text=i.value};f.appendChild(i);var g=el('button','go','Add');f.appendChild(g);f.onsubmit=function(e){e.preventDefault();put1(i.value)};c.appendChild(f);
+  if(lastL&&!vals(x.lines).some(function(l){return l.who===d.who&&l.text===lastL})){var q=el('div','scroll in');chip(q,'Same as last time: '+lastL,null,function(){put1(lastL)}).classList.add('dash');c.appendChild(q)}
+  var e=el('div','row end');e.appendChild(btn('quiet rm','Delete',function(){if(confirm('Delete this '+x.place+' order?'))send({op:'delmeal',id:id})}));if(Object.keys(x.lines).length)e.appendChild(btn('go','Mark as ordered',function(){send({op:'mealordered',id:id,on:true});say(x.place+' ordered and saved in the food journal.')}));c.appendChild(e);O.appendChild(c)});
+ var q=clean($('find').value).toLowerCase(),R=$('past');R.textContent='';var hit=P.filter(function(i){return !q||(M[i].place+' '+vals(M[i].lines).map(function(l){return l.who+' '+l.text}).join(' ')).toLowerCase().indexOf(q)>=0});
+ hit.slice(0,40).forEach(function(id){var x=M[id],c=el('div','box');c.appendChild(el('h3','',x.place));c.appendChild(whoLine(x.ordered.by,'Ordered by '+x.ordered.by+', '+when(x.ordered.at)));
+  vals(x.lines).forEach(function(l){var r=el('div','line');r.appendChild(badge(l.who));var t=el('div','lt');t.appendChild(el('b','',l.who));t.appendChild(el('div','',l.text));r.appendChild(t);c.appendChild(r)});
+  var e=el('div','row end');e.appendChild(btn('quiet','Reopen to change',function(){send({op:'mealordered',id:id,on:false});window.scrollTo(0,0)}));e.appendChild(btn('go','Order again',function(){start(x.place,vals(x.lines))}));c.appendChild(e);R.appendChild(c)});
+ if(!hit.length)R.appendChild(el('div','empty',q?'No past orders match that.':'Orders you mark as ordered are kept here.'));
+ if(hit.length>40)R.appendChild(el('div','empty','Showing the latest 40 of '+hit.length+'. Search to find older ones.'))}
+$('mealF').onsubmit=function(e){e.preventDefault();start($('place').value)};$('find').oninput=function(){render()};
+
+/* Menus */
+function menus(S){var B=$('menus'),k=Object.keys(S.menus).sort(function(a,b){return S.menus[a].name.localeCompare(S.menus[b].name)});B.textContent='';$('count').textContent=k.length+(k.length===1?' menu':' menus');
+ if(!k.length)B.appendChild(el('div','empty','No menus yet. Add a restaurant, then take photos of its menu.'));
+ k.forEach(function(id){var x=S.menus[id],c=el('div','box');c.appendChild(el('h3','',x.name));var g=el('div','thumbs');x.photos.forEach(function(p,n){var b=btn('',null,function(){photo(id,p)}),i=el('img');i.loading='lazy';i.src=BASE+'photo/'+p+'.jpg';i.alt=x.name+' menu, photo '+(n+1);b.appendChild(i);g.appendChild(b)});if(x.photos.length)c.appendChild(g);
+  var e=el('div','row end');e.appendChild(btn('quiet rm','Delete',function(){if(confirm('Delete the '+x.name+' menu and its photos?'))send({op:'delmenu',id:id})}));e.appendChild(btn('go','Add photos',function(){if(offline||pend.length)return say('Photos need a connection. Try again when you have signal.');upTo=id;$('file').value='';$('file').click()}));c.appendChild(e);B.appendChild(c)})}
+$('menuF').onsubmit=function(e){e.preventDefault();var n=clean($('menuN').value);if(!n)return;if(!me)return askWho();$('menuN').value='';if(vals(now().menus).some(function(x){return x.name.toLowerCase()===n.toLowerCase()}))return say(n+' already has a menu.');send({op:'menu',id:uid(),name:n})};
+$('file').onchange=function(){var fs=[].slice.call($('file').files),id=upTo,done=0,bad=0;(function next(){if(!fs.length){$('msg').style.display='none';sync();say(bad?bad+(bad===1?' photo':' photos')+' did not upload. Please try again.':done+(done===1?' photo':' photos')+' saved.');return}
+ var f=fs.shift();say('Saving photo '+(done+bad+1)+'…');shrink(f,function(b){if(!b){bad++;return next()}var x=new XMLHttpRequest();x.open('POST',BASE+'api/photo/'+id);x.setRequestHeader('Content-Type','image/jpeg');x.timeout=90000;x.onloadend=function(){if(x.status===200)done++;else bad++;next()};x.send(b)})})()};
+function shrink(f,cb,max,ql){var u=URL.createObjectURL(f),i=new Image();i.onerror=function(){URL.revokeObjectURL(u);cb(null)};i.onload=function(){var s=Math.min(1,(max||2200)/Math.max(i.naturalWidth,i.naturalHeight)),c=el('canvas');c.width=Math.round(i.naturalWidth*s);c.height=Math.round(i.naturalHeight*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(cb,'image/jpeg',ql||.82)};i.src=u}
+function photo(id,p){shown={id:id,p:p};var w=$('pw');w.textContent='';now().menus[id].photos.forEach(function(q){var i=el('img');i.src=BASE+'photo/'+q+'.jpg';i.alt='Menu photo';i.onclick=function(){w.classList.toggle('big');i.scrollIntoView()};i.dataset.p=q;w.appendChild(i)});w.classList.remove('big');$('pv').showModal();w.querySelector('[data-p="'+p+'"]').scrollIntoView();$('prm').style.visibility=view==='menu'?'':'hidden'}
+$('pcl').onclick=function(){$('pv').close()};
+$('prm').onclick=function(){var w=$('pw'),t=w.getBoundingClientRect().top+w.clientHeight/2,p=shown.p;[].forEach.call(w.children,function(i){var r=i.getBoundingClientRect();if(r.top<=t&&r.bottom>=t)p=i.dataset.p});if(confirm('Remove the photo on screen?')){$('pv').close();send({op:'delphoto',id:shown.id,pid:p})}};
+
+/* Barcode scanning. Runs on the phone; only the number is looked up. */
+var stream=null,scanT;
+function stopCam(){clearTimeout(scanT);if(stream)stream.getTracks().forEach(function(t){t.stop()});stream=null;$('cam').querySelector('video').srcObject=null}
+$('cam').addEventListener('close',stopCam);$('ccan').onclick=function(){$('cam').close()};
+function lib(cb,no){if(window.zbarWasm)return cb();var s=el('script');s.src=BASE+'zbar.js';s.onload=cb;s.onerror=no;document.head.appendChild(s)}
+$('scan').onclick=function(){if(!me)return askWho();if(!navigator.mediaDevices)return say('This browser cannot use the camera here.');
+ $('cam').showModal();lib(function(){navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}}}).then(function(st){if(!$('cam').open){st.getTracks().forEach(function(t){t.stop()});return}
+  stream=st;var v=$('cam').querySelector('video'),c=el('canvas'),x=c.getContext('2d',{willReadFrequently:true}),prev='';v.srcObject=st;v.play();
+  (function tick(){if(!stream)return;if(!v.videoWidth){scanT=setTimeout(tick,150);return}
+   c.width=v.videoWidth;c.height=v.videoHeight;x.drawImage(v,0,0);zbarWasm.scanImageData(x.getImageData(0,0,c.width,c.height)).then(function(r){
+    var hit=r.map(function(s){return s.decode()}).filter(function(d){return /^\d{8}$|^\d{12,14}$/.test(d)})[0];if(hit&&hit===prev){$('cam').close();found(hit);return}prev=hit||prev;scanT=setTimeout(tick,120)}).catch(function(){scanT=setTimeout(tick,400)})})()
+ }).catch(function(e){$('cam').close();say(e&&e.name==='NotAllowedError'?'The camera is blocked. Allow camera access for this app, then try again.':'The camera would not start. Please try again.')})},function(){$('cam').close();say('The scanner needs a connection the first time. Try again with signal.')})};
+function found(code){say('Looking it up…');var x=new XMLHttpRequest();x.open('GET',BASE+'api/barcode/'+code);x.timeout=10000;x.onloadend=function(){var n='';try{n=JSON.parse(x.responseText).name}catch(e){}$('msg').style.display='none';if(n)add(n,code);else edit(null,{name:'',qty:'',prio:prio,code:code})};x.send()}
+window.shopFound=found;
+
+/* Recipes: photo -> ingredients (read on the family server) -> check, scale, add. */
+var R=null,UN={tin:['tin','tins'],packet:['packet','packets'],bunch:['bunch','bunches'],clove:['clove','cloves'],cup:['cup','cups'],slice:['slice','slices'],sprig:['sprig','sprigs'],stick:['stick','sticks'],handful:['handful','handfuls'],knob:['knob','knobs'],punnet:['punnet','punnets'],bottle:['bottle','bottles'],jar:['jar','jars'],pinch:['pinch','pinches'],dash:['dash','dashes']},SPOON={cup:1,tbsp:1,tsp:1};
+function nice(n){var w=Math.floor(n+.02),f=n-w,c=[[0,''],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[.75,'¾'],[1,'']],b=c.reduce(function(a,x){return Math.abs(x[0]-f)<Math.abs(a[0]-f)?x:a});if(b[0]===1)w++;if(!w&&!b[1])return '¼';return (w||'')+b[1]}
+function trim(n){return String(Math.round(n*100)/100)}
+function qtyText(n,u,size){if(n==null)return '';
+ if(u==='g'||u==='ml'){n=n>=50?Math.round(n/5)*5:Math.ceil(n);return n>=1000?trim(n/1000)+(u==='g'?' kg':' l'):n+' '+u}
+ if(u==='kg'||u==='l'||u==='oz'||u==='lb')return n<1&&(u==='kg'||u==='l')?qtyText(n*1000,u==='kg'?'g':'ml'):trim(n)+' '+u;
+ if(SPOON[u])return nice(n)+' '+(UN[u]?UN[u][n>1.05?1:0]:u);
+ n=Math.ceil(n-.05)||1;var x=UN[u]?UN[u][n>1?1:0]:u;return n+(size?' '+size:'')+(x?' '+x:'')}
+function amt(q){var F={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3},m=/^(\d+(?:[.,]\d+)?)?\s*([½¼¾⅓⅔])?\s*(.*)$/.exec(q.trim());if(!m||(!m[1]&&!m[2]))return null;var n=parseFloat((m[1]||'0').replace(',','.'))+(F[m[2]]||0),u=m[3].trim();
+ Object.keys(UN).forEach(function(k){if(u===UN[k][1])u=UN[k][0]});if(u==='kg'){n*=1000;u='g'}if(u==='l'||u==='L'){n*=1000;u='ml'}return {n:n,u:u}}
+function sum(a,b){if(!a||!b)return a||b;var x=amt(a),y=amt(b);if(x&&y&&x.u===y.u){var k=/^(large|medium|small|big|x \d.*)?$/.test(x.u);return qtyText(x.n+y.n,k?'':x.u,k?x.u:'')}return (a+' + '+b).slice(0,40)}
+window.shopQty=[qtyText,sum];
+function same(n){return n.toLowerCase().replace(/[^a-z0-9à-ÿ ]/g,'').replace(/oes\b/g,'o').replace(/ies\b/g,'y').replace(/([^s])s\b/g,'$1').trim()}
+function rq(i){return i.manual!=null?i.manual:qtyText(i.n==null?null:i.n*R.want/R.base,i.unit,i.size)}
+$('recipe').onclick=function(){if(!me)return askWho();if(offline)return say('Reading a recipe needs a connection. Try again when you have signal.');$('rfile').value='';$('rfile').click()};
+$('rfile').onchange=function(){var fs=[].slice.call($('rfile').files).slice(0,4),got=[],title='',serves=null,n=fs.length,bad=0;if(!n)return;
+ $('rl').textContent='';$('rt').textContent='Reading the recipe';$('rs').style.display='none';$('radd').style.display='none';$('rmore').style.display='none';$('rl').appendChild(el('p','soft','This takes up to half a minute for each photo.'));$('rc').showModal();var run=R={};
+ (function next(){if(R!==run)return;if(!fs.length){if(!got.length){$('rt').textContent='No ingredients found';$('rl').textContent='';$('rl').appendChild(el('p','soft',bad===n?'The photo could not be read just now. Please try again.':'Try again closer to the ingredients list, with the page flat, in good light and the right way up.'));return}
+  R={title:title,base:serves||1,want:serves||1,known:!!serves,items:got};review();return}
+  var f=fs.shift();shrink(f,function(b){if(!b){bad++;return next()}var x=new XMLHttpRequest();x.open('POST',BASE+'api/recipe');x.setRequestHeader('Content-Type','image/jpeg');x.timeout=120000;x.onloadend=function(){try{var r=JSON.parse(x.responseText);if(x.status!==200)throw 0;got=got.concat(r.items);title=title||r.title;serves=serves||r.serves}catch(e){bad++}next()};x.send(b)},2800,.88)})()};
+function review(){$('rt').textContent=R.title||'Recipe';$('rs').style.display='flex';$('radd').style.display='';$('rmore').style.display='';drawR()}
+function drawR(){$('rn').textContent=R.known?'For '+R.want+(R.want===1?' person':' people'):R.want===1?'Recipe once':'Recipe '+R.want+' times';
+ var L=$('rl');L.textContent='';L.appendChild(el('p','soft',(R.known?'The recipe is for '+R.base+'. ':'')+'Check the amounts against the book. Things you probably have, like salt and oil, are not ticked.'));
+ R.items.forEach(function(i){var r=el('div','ri'),c=el('input');c.type='checkbox';c.checked=i.on;c.setAttribute('aria-label','Add '+i.name);c.onchange=function(){i.on=c.checked;cnt()};
+  var n=el('input');n.value=i.name;n.maxLength=80;n.setAttribute('aria-label','Ingredient');n.oninput=function(){i.name=n.value};
+  var q=el('input','q');q.value=rq(i);q.maxLength=40;q.setAttribute('aria-label','Amount of '+i.name);q.oninput=function(){i.manual=q.value};r.appendChild(c);r.appendChild(n);r.appendChild(q);L.appendChild(r)});cnt()}
+function cnt(){var n=R.items.filter(function(i){return i.on}).length;$('radd').textContent=n?'Add '+n+' to '+(tab==='home'?'Home':'list'):'Nothing ticked';$('radd').disabled=!n}
+function step(d){var w=R.want+d;if(w<1||w>60)return;R.want=w;R.items.forEach(function(i){i.manual=null});drawR()}
+$('rmin').onclick=function(){step(-1)};$('rplus').onclick=function(){step(1)};$('rx').onclick=function(){$('rc').close()};$('rc').addEventListener('close',function(){R=null});
+$('rmore').onclick=function(){R.items.push({n:null,unit:'',size:'',name:'',on:true});drawR();var a=$('rl').querySelectorAll('.ri input:not([type=checkbox]):not(.q)');a[a.length-1].focus()};
+$('radd').onclick=function(){var S=now(),cur=listOf(S),m=S.items,ops=[],new1={},joined=0,note=R.title?'for '+R.title:'';
+ R.items.forEach(function(i){var n=clean(i.name),q=clean(rq(i));if(!i.on||!n)return;var k=same(n);
+  if(new1[k]){new1[k].qty=sum(new1[k].qty,q);return}
+  var ex=Object.keys(m).filter(function(x){return !m[x].bought&&!m[x].ordered&&(m[x].list||'home')===cur&&same(m[x].name)===k})[0];
+  var o=ex?{op:'edit',id:ex,name:m[ex].name,qty:sum(m[ex].qty,q),prio:m[ex].prio}:{op:'add',id:uid(),name:n,qty:q,prio:2,list:cur,code:'',note:note};if(ex)joined++;new1[k]=o;ops.push(o)});
+ $('rc').close();if(ops.length){send.apply(null,ops);say(ops.length+(ops.length===1?' ingredient':' ingredients')+' added'+(joined?', '+joined+' combined with what was already on the list.':'.'))}};
+
+/* Who is using this phone. A person with a PIN signs in once per phone, by PIN or Face ID. */
+var tok=get('tok',null),faces=get('face',{}),chal=null,canFace=false,pinMode='',pinWho='',pin1='',asked=false;
+if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(y){canFace=y}).catch(function(){});
+function hasPin(n){return (srv.pins||[]).indexOf(n)>=0}
+function locked(){return !!me&&hasPin(me)&&!tok}
+function modal(){return !!document.querySelector('dialog[open]')}
+function b64(b){var s='';new Uint8Array(b).forEach(function(c){s+=String.fromCharCode(c)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),function(c){return c.charCodeAt(0)})}
+function auth(o,cb){var x=new XMLHttpRequest();x.open('POST',BASE+'api/auth');x.setRequestHeader('Content-Type','application/json');x.timeout=15000;x.onloadend=function(){var r;try{r=JSON.parse(x.responseText)}catch(e){r={error:'No connection. Try again when you have signal.'}}cb(r)};x.send(JSON.stringify(o))}
+function getChal(){chal=null;auth({do:'challenge'},function(r){if(r.id)chal=r})}
+function become(n,t){pend.forEach(function(o){if(!o.t&&o.by===me&&tok)o.t=tok});put('pend',pend);me=n;tok=t;put('me',me);put('tok',tok);['whoD','pinD'].forEach(function(d){if($(d).open)$(d).close()});render();sync()}
+function gotPin(n,t){if((srv.pins=srv.pins||[]).indexOf(n)<0)srv.pins.push(n);become(n,t)}
+function pick(n){if(n===me&&!locked()){$('whoD').close();return}if(hasPin(n)){$('whoD').close();signIn(n)}else{become(n,null);newPin()}}
+function askWho(){var d=$('whoD'),b=d.querySelector('div');b.textContent='';PEOPLE.forEach(function(p){var x=btn('pick',null,function(){pick(p.name)});x.appendChild(badge(p.name));x.appendChild(el('span','',p.name));b.appendChild(x)});
+ if(me&&!locked()){b.appendChild(btn('wide',hasPin(me)?'Change my PIN':'Set my PIN',function(){d.close();newPin()}));if(hasPin(me)&&canFace&&!faces[me])b.appendChild(btn('wide','Turn on Face ID',function(){d.close();offerFace()}))}
+ if(!d.open)d.showModal()}
+function pinBox(mode,who,title,note){pinMode=mode;pinWho=who;$('pt').textContent=title;$('pn').textContent=note;$('pi').value='';$('pe').textContent='';$('pf').style.display=mode==='in'&&faces[who]&&canFace?'':'none';$('px').textContent=mode==='in'?'Cancel':'Not now';if(!$('pinD').open)$('pinD').showModal();$('pi').focus()}
+function signIn(n){getChal();pinBox('in',n,n+'\'s PIN','Forgotten it? Whoever runs this app can reset it.')}
+function newPin(){if(!me)return;asked=true;put('pinask',me+new Date().toDateString());pinBox('new',me,'Choose a PIN, '+me,'4 to 6 digits. It keeps others from using your name. This phone stays signed in.')}
+$('pinD').querySelector('form').onsubmit=function(e){e.preventDefault();var v=$('pi').value.trim(),n=pinWho,er=function(t){$('pe').textContent=t;$('pi').value='';$('pi').focus()};
+ if(!/^\d{4,6}$/.test(v))return er('Use 4 to 6 digits.');
+ if(pinMode==='new'){pin1=v;return pinBox('again',n,'Type it again','So we know it is right.')}
+ if(pinMode==='again'){if(v!==pin1){pinBox('new',n,'Choose a PIN, '+n,'4 to 6 digits.');return er('Those did not match. Start again.')}
+  return auth({do:'set',who:n,pin:v,t:tok},function(r){if(!r.t)return er(r.error);gotPin(n,r.t);say('Your PIN is set.');if(canFace&&!faces[n])offerFace()})}
+ auth({do:'pin',who:n,pin:v},function(r){if(!r.t)return er(r.error);become(n,r.t);if(canFace&&!faces[n])offerFace()})};
+$('px').onclick=function(){$('pinD').close();leavePin()};
+$('pinD').addEventListener('cancel',function(e){e.preventDefault();$('pinD').close();leavePin()});
+function leavePin(){if(pinMode!=='in')return;if(pinWho===me){me=null;put('me',null);render()}askWho()}
+$('pf').onclick=function(){var n=pinWho,c=chal,bad=function(t){$('pe').textContent=t;getChal()};if(!c)return bad('Not ready yet. Tap again.');chal=null;
+ navigator.credentials.get({publicKey:{challenge:unb64(c.challenge),rpId:location.hostname,timeout:60000,userVerification:'required',allowCredentials:[{type:'public-key',id:unb64(faces[n])}]}}).then(function(k){var r=k.response;
+  auth({do:'face',who:n,id:faces[n],cid:c.id,clientDataJSON:b64(r.clientDataJSON),authenticatorData:b64(r.authenticatorData),signature:b64(r.signature)},function(r){if(r.t)return become(n,r.t);if(r.reset){delete faces[n];put('face',faces);$('pf').style.display='none'}bad(r.error+' Use your PIN.')})}).catch(function(){bad('Face ID was cancelled. Use your PIN or try again.')})};
+function offerFace(){getChal();$('fe').textContent='';$('fh').textContent='Use Face ID, '+me+'?';$('faceD').showModal()}
+$('fx').onclick=function(){$('faceD').close()};
+$('fy').onclick=function(){var c=chal,n=me;if(!c){getChal();$('fe').textContent='Not ready yet. Tap again.';return}chal=null;
+ navigator.credentials.create({publicKey:{challenge:unb64(c.challenge),rp:{name:'Family Shopping',id:location.hostname},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'Shopping: '+n,displayName:'Shopping: '+n},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},attestation:'none',timeout:60000}}).then(function(k){
+  auth({do:'face-add',who:n,t:tok,cid:c.id,clientDataJSON:b64(k.response.clientDataJSON),attestationObject:b64(k.response.attestationObject)},function(r){if(!r.id){$('fe').textContent=r.error;return getChal()}faces[n]=r.id;put('face',faces);$('faceD').close();say('Face ID is on for '+n+'.')})}).catch(function(){$('fe').textContent='Face ID was not turned on. Try again, or tap Not now.';getChal()})};
+/* After each update from the server: sign in if needed, and invite a PIN once a day. */
+function checkMe(){if(modal()||!me)return;if(locked())return signIn(me);if(!asked){asked=true;if(!hasPin(me)&&get('pinask','')!==me+new Date().toDateString())newPin()}}
+$('whoD').addEventListener('cancel',function(e){if(!me)e.preventDefault()});
+$('me').onclick=askWho;
+[].forEach.call($('nav').children,function(b){b.onclick=function(){view=b.dataset.v;put('view',view);render();window.scrollTo(0,0)}});
+$('add').onsubmit=function(e){e.preventDefault();add($('name').value)};
+$('name').oninput=function(){suggest(now())};
+setInterval(function(){if(!document.hidden)sync()},4000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();else if($('cam').open)$('cam').close()});window.addEventListener('online',sync);
+if('serviceWorker' in navigator)navigator.serviceWorker.register(BASE+'sw.js',{scope:BASE}).catch(function(){});
+if(window.caches)caches.open('shop').then(function(c){return c.add(new Request(BASE,{cache:'no-cache'}))}).catch(function(){});
+render();sync();if(!me)askWho();
+})();
+</script>
+<script>/* Open copies of the app reload within about a minute when this page changes. */(function(){if(window.__asr)return;window.__asr=1;
+var D=[location.pathname],el=document.querySelectorAll('script[src],link[rel=stylesheet][href]'),A=document.createElement('a'),i;
+for(i=0;i<el.length;i++){A.href=el[i].getAttribute('src')||el[i].getAttribute('href');if(A.host===location.host){var p=A.pathname.charAt(0)==='/'?A.pathname:'/'+A.pathname;if(D.indexOf(p)<0)D.push(p)}}
+var base={},busy=0,useGet={};
+function req(m,p,cb){var x=new XMLHttpRequest();x.open(m,p+(p.indexOf('?')<0?'?':'&')+'_asr='+Date.now());x.timeout=15000;x.onload=function(){cb(x)};x.onerror=x.ontimeout=function(){cb(null)};x.send()}
+function sig(p,cb){if(!useGet[p]){req('HEAD',p,function(x){if(x&&x.status===200){var v=x.getResponseHeader('ETag')||x.getResponseHeader('Last-Modified');if(v)return cb(v)}if(x&&x.status!==200&&x.status!==405&&x.status!==404)return cb(null);useGet[p]=1;sig(p,cb)});return}
+ req('GET',p,function(x){if(!x||x.status!==200)return cb(null);var t=x.responseText||'';cb(x.getResponseHeader('ETag')||(t.length+':'+t.slice(-300)))})}
+function refresh(){var n=D.length;D.forEach(function(p){var x=new XMLHttpRequest();x.open('GET',p);x.setRequestHeader('Cache-Control','no-cache');x.onloadend=function(){if(--n===0)location.reload()};x.send()})}
+function check(){if(busy)return;busy=1;var n=D.length,ch=false;D.forEach(function(p){sig(p,function(v){if(v){if(base[p]==null)base[p]=v;else if(base[p]!==v)ch=true}if(--n===0){busy=0;if(ch)refresh()}})})}
+setInterval(check,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});check()})();</script>
+</body>
+</html>

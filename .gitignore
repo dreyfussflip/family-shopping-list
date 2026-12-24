@@ -1,0 +1,9 @@
+# Your family's own data never belongs in the repository
+shopping_config.json
+shopping_data.json*
+shopping_auth.json*
+shopping_photos/
+shopping_backups/
+*.log
+__pycache__/
+.DS_Store

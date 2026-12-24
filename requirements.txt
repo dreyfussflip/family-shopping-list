@@ -1,0 +1,4 @@
+cryptography
+certifi
+Pillow; sys_platform == "darwin"
+pyobjc-framework-Vision; sys_platform == "darwin"

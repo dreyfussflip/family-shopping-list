@@ -1,0 +1,13 @@
+# Linux: /etc/systemd/system/shopping.service
+[Unit]
+Description=Family shopping list
+After=network-online.target
+
+[Service]
+User=shopping
+WorkingDirectory=/opt/family-shopping-list
+ExecStart=/opt/family-shopping-list/venv/bin/python3 shopping_app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

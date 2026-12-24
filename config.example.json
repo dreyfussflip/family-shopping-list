@@ -1,0 +1,27 @@
+{
+  "people": [
+    {
+      "name": "Alex",
+      "color": "#2f5fa8"
+    },
+    {
+      "name": "Sam",
+      "color": "#a13d72"
+    },
+    {
+      "name": "Jo",
+      "color": "#b3541e"
+    },
+    {
+      "name": "Robin",
+      "color": "#6b4bb0"
+    }
+  ],
+  "shop": {
+    "name": "Sixty60",
+    "search": "https://www.checkers.co.za/search?Search={item}"
+  },
+  "host": "127.0.0.1",
+  "port": 8101,
+  "prefix": ""
+}
